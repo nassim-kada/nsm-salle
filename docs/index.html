@@ -176,11 +176,51 @@ footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:14px}
 @media(max-width:900px){.grid4{grid-template-columns:1fr 1fr}.sim2,.ba{grid-template-columns:1fr}.contacts{grid-template-columns:1fr}}
 @media(max-width:560px){.grid4{grid-template-columns:1fr}.clients{grid-template-columns:1fr}.scene{height:300px}.wallsign{display:none}.door{height:190px}.dlight{bottom:256px}.person{width:54px;height:128px}.bubble{bottom:184px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.walking *{animation:none!important}}
+
+/* ===== one-screen simulation ===== */
+#screen{padding-bottom:6px}
+#screen nav{padding:8px 0}
+#screen nav .brand img{width:34px;height:34px}
+#sim{padding:0}
+#sim h1{font-size:24px!important;margin:0;line-height:1.4}
+#sim .sub{margin-bottom:8px;font-size:14px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);grid-template-areas:"scene win" "who win";gap:10px}
+.stage>.card-box{grid-area:scene;padding:10px}
+.stage .sim2{display:contents}
+.stage .who{grid-area:who;padding:10px;position:relative}
+.stage .sim2>.card-box:last-child{grid-area:win;padding:10px;display:flex}
+.stage .win{flex:1}
+.stage .kbd{margin-top:8px;min-height:40px;padding:6px 12px}
+.stage .clients{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.stage .cl{padding:6px 8px;gap:8px}
+.stage .tools{margin-top:8px;height:40px;flex-wrap:nowrap;align-items:center}
+.stage .payrow{margin-top:8px;height:40px;padding:0 8px;flex-wrap:nowrap}
+.stage .payrow span{min-width:0;font-size:12px;line-height:1.35;max-height:34px;overflow:hidden}
+.stage .payrow .btn{flex:none;padding:4px 10px;font-size:12px}
+.stage .payrow.show+.tools{display:none}
+.stage .result{height:190px}
+.stage .row:nth-child(n+4){display:none}
+.more{display:block;width:max-content;margin:8px auto 0;padding:5px 16px;border-radius:99px;border:1.5px solid rgba(59,130,255,.55);color:var(--acc2);font-weight:700;font-size:13px;background:rgba(59,130,255,.08)}
+.more:hover{border-color:var(--acc)}
+@media(max-width:760px){
+ .wrap{padding:0 10px}
+ #sim h1{font-size:19px!important}
+ #sim .sub,.stage .kbd,.stage .who h5,.stage .log,.stage .win-bar,.stage .win .hint,.stage .cl .av{display:none}
+ .stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"scene" "who" "win";gap:8px}
+ .stage>.card-box,.stage .who,.stage .sim2>.card-box:last-child{padding:6px}
+ .stage .scene{zoom:.72}
+ .stage .cl{padding:4px 6px;text-align:center;justify-content:center}
+ .stage .cl .t b{font-size:11px;text-align:center}.stage .cl .t span{font-size:10px;text-align:center}
+ .stage .tools,.stage .payrow{margin-top:6px;height:34px}.stage .tools .btn{padding:4px 12px;font-size:12px}
+ .stage .win-body{padding:6px}.stage .win h4{display:none}
+ .stage .result{height:140px;overflow:hidden;line-height:1.35;padding:6px}.stage .result .ic{font-size:24px}.stage .result .t{font-size:18px}.stage .result .n{font-size:15px}.stage .result .d{font-size:12px}.stage .result .s{font-size:13px;margin-top:2px}
+}
 </style>
 </head>
 <body>
 <div class="glow"></div>
 <div class="wrap">
+  <div id="screen">
   <nav>
     <a class="brand" href="#"><img src="assets/nsm-logo.png" alt="NSM"><span>NSM <i>SALLE</i></span></a>
     <a class="btn sm" href="#contact">تواصل معايا</a>
@@ -189,6 +229,7 @@ footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:14px}
   <section id="sim" style="padding-top:8px">
     <h1 style="font-size:clamp(26px,4vw,40px)">جرّب بنفسك</h1>
     <p class="sub">اختار منخرط وشوف: يمشي لباب القاعة، يمرّر بطاقتو، ويدخل ولا ما يدخلش.</p>
+    <div class="stage">
     <div class="card-box">
       <div class="scene" id="scene">
         <div class="counter">داخل القاعة: <b id="inside">0</b></div>
@@ -232,10 +273,13 @@ footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:14px}
         </div>
       </div>
     </div>
-    <p class="note">المنخرطين فالمحاكاة وهميين. القارئ USB يخدم كأنو كيبورد: يكتب رقم البطاقة ويبعث Enter، والبرنامج يقرر فالحين. البطاقة والتاغ (porte-clés) يخدمو بنفس الطريقة.</p>
+    </div>
+    <a class="more" href="#shots">صور من البرنامج والسعر ↓</a>
   </section>
+  </div>
 
   <section id="shots">
+    <p class="note">المنخرطين فالمحاكاة وهميين. القارئ USB يخدم كأنو كيبورد: يكتب رقم البطاقة ويبعث Enter، والبرنامج يقرر فالحين. البطاقة والتاغ (porte-clés) يخدمو بنفس الطريقة.</p>
     <h2>صور من البرنامج</h2>
     <p class="sub">كليكي على أي صورة باش تكبرها.</p>
     <div class="gal" id="gal"></div>
@@ -342,6 +386,11 @@ $('#pay').onclick=()=>{if(busy||last<0)return;const m=members[last];m.expired=fa
 $('#sound').onclick=e=>{sound=!sound;e.currentTarget.setAttribute('aria-pressed',sound);e.currentTarget.textContent=sound?'🔊 الصوت':'🔇 الصوت'};
 $('#reset').onclick=()=>{if(!busy)reset()};
 reset();
+
+/* shrink the first screen so the whole simulation is visible without scrolling */
+const screenEl=$('#screen');
+function fit(){screenEl.style.zoom=1;const z=Math.min(1,innerHeight/screenEl.offsetHeight);screenEl.style.zoom=Math.floor(z*1000)/1000}
+addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);fit();
 
 const shots=[['01-login','تسجيل الدخول'],['02-accueil','الصفحة الرئيسية'],['03-controle-acces','مراقبة الدخول بالبطاقة'],['04-adherents','المنخرطين والاشتراكات'],['05-caisse','الكايس والمبيعات'],['06-produits','المنتجات'],['07-credits','ديون المنخرطين'],['08-statistiques','الإحصائيات'],['09-version-francaise','النسخة الفرنسية']];
 const lb=$('#lb'),lbi=$('#lbi');
